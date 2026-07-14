@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>李冠勳 ＆ 羅敏 ｜ 婚禮邀請函 Wedding Invitation</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Serif+TC:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* 基礎樣式重設 */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --primary: #d4a373;      /* Morandi 暖陽金 */
+            --secondary: #8da399;    /* Morandi 鼠尾草綠 */
+            --bg-light: #fefae0;     /* 柔和奶油白 */
+            --bg-sand: #faedcd;      /* 溫潤沙灘色 */
+            --text-dark: #3a3a3a;    /* 深炭灰（比純黑更溫柔） */
+            --text-muted: #777777;   /* 優雅灰 */
+            --white-glow: rgba(255, 255, 255, 0.88); /* 白色微光質感 */
+            --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.04); /* 藝術感柔和陰影 */
+            --shadow-card: 0 15px 40px rgba(214, 163, 115, 0.12); /* V-Card 專用陰影 */
+        }
+
+        body {
+            font-family: 'Noto Serif TC', serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        /* 英文專用優雅襯線體 */
+        .en-font {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+        }
+
+        /* 1. 固定的毛玻璃質感導航列 */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px); /* Safari 相容 */
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 40px;
+        }
+
+        .navbar-brand {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--primary);
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-size: 14px;
+            font-weight: 400;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* 3. 首頁全螢幕封面背景 */
+        .hero {
+            position: relative;
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #ffffff;
+            /* 因雲端硬碟原始連結不支援直接圖床外連，此處預留高質感婚紗示意圖，您可自行替換為直連圖床網址 */
+            background: linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.25)), 
+                        url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=2000') no-repeat center center;
+            background-size: cover;
+            background-attachment: fixed;
+        }
+
+        .hero-content {
+            padding: 20px;
+            animation: fadeIn 1.8s ease-out;
+        }
+
+        .hero-names {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 58px;
+            font-weight: 400;
+            letter-spacing: 4px;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 12px rgba(0,0,0,0.15);
+        }
+
+        .hero-names span {
+            font-family: 'Noto Serif TC', serif;
+            font-size: 28px;
+            display: block;
+            margin-top: 15px;
+            font-weight: 400;
+            letter-spacing: 8px;
+        }
+
+        .hero-slogan {
+            font-size: 16px;
+            letter-spacing: 3px;
+            margin-top: 35px;
+            font-weight: 400;
+            opacity: 0.95;
+            text-shadow: 0 1px 6px rgba(0,0,0,0.2);
+        }
+
+        .hero-date {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 22px;
+            letter-spacing: 4px;
+            margin-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.4);
+            border-bottom: 1px solid rgba(255,255,255,0.4);
+            padding: 5px 25px;
+            display: inline-block;
+        }
+
+        /* 2. 計時器視覺 (白色微光卡片) */
+        .countdown-section {
+            padding: 90px 20px;
+            text-align: center;
+            background-color: var(--bg-sand);
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 34px;
+            color: var(--primary);
+            letter-spacing: 3px;
+            margin-bottom: 8px;
+        }
+        
+        .section-subtitle {
+            font-size: 13px;
+            color: var(--text-muted);
+            letter-spacing: 4px;
+            margin-bottom: 50px;
+            text-transform: uppercase;
+        }
+
+        .countdown-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            max-width: 850px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+        }
+
+        .time-card {
+            background: var(--white-glow);
+            padding: 22px 35px;
+            border-radius: 16px;
+            box-shadow: var(--shadow-soft);
+            display: flex;
+            align-items: center;
+            min-width: 160px;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(5px);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .time-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+        }
+
+        .time-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 46px;
+            font-weight: 600;
+            color: var(--primary);
+            width: 75px;
+            text-align: center;
+        }
+
+        /* 垂直細線分隔 */
+        .time-divider {
+            width: 1px;
+            height: 45px;
+            background-color: rgba(141, 163, 153, 0.35); 
+            margin: 0 15px;
+        }
+
+        .time-label {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            text-align: left;
+        }
+
+        .time-label .zh {
+            font-size: 14px;
+            color: var(--text-dark);
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .time-label .en {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 11px;
+            color: var(--secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 2px;
+        }
+
+        /* 3. 垂直 V-Card 資訊配置 */
+        .details-section {
+            padding: 100px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .v-card-container {
+            display: flex;
+            flex-direction: column;
+            gap: 60px;
+        }
+
+        .v-card {
+            background: #ffffff;
+            border-radius: 24px;
+            box-shadow: var(--shadow-card);
+            overflow: hidden;
+            border: 1px solid rgba(214, 163, 115, 0.08);
+            padding: 45px 40px;
+            text-align: center;
+        }
+
+        .v-card-header {
+            border-bottom: 1px dashed rgba(214, 163, 115, 0.3);
+            padding-bottom: 25px;
+            margin-bottom: 35px;
+        }
+
+        .v-card-header h3 {
+            font-size: 24px;
+            color: var(--primary);
+            letter-spacing: 4px;
+            margin-bottom: 6px;
+        }
+
+        .v-card-header p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 13px;
+            color: var(--secondary);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .v-card-body h4 {
+            font-size: 30px;
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+
+        .v-card-body .time-item {
+            font-size: 16px;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+            color: var(--text-dark);
+        }
+
+        .v-card-body .location-item {
+            font-size: 15px;
+            color: var(--text-muted);
+            margin-top: 20px;
+            margin-bottom: 25px;
+            line-height: 1.8;
+        }
+
+        /* Dress Code 內嵌質感框 */
+        .dress-code-box {
+            background-color: #f4f7f6; 
+            border-left: 3px solid var(--secondary);
+            padding: 25px;
+            border-radius: 8px;
+            margin-top: 10px;
+            text-align: left;
+        }
+        .dress-code-title {
+            font-weight: 600;
+            color: var(--secondary);
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+            font-size: 15px;
+        }
+        .dress-code-desc {
+            font-size: 14px;
+            color: var(--text-dark);
+            line-height: 1.7;
+        }
+
+        /* 5. 互動細節：交通指引摺疊式面板 (Accordion) */
+        .accordion-container {
+            margin-top: 30px;
+            text-align: left;
+        }
+
+        .accordion-header {
+            background-color: #fcf8f2;
+            color: var(--text-dark);
+            padding: 16px 22px;
+            width: 100%;
+            border: 1px solid rgba(214, 163, 115, 0.15);
+            border-radius: 8px;
+            text-align: left;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+            font-family: 'Noto Serif TC', serif;
+        }
+
+        .accordion-header:hover {
+            background-color: var(--bg-sand);
+        }
+
+        .accordion-header::after {
+            content: '＋';
+            font-size: 14px;
+            color: var(--primary);
+            transition: transform 0.3s;
+        }
+
+        .accordion-header.active::after {
+            content: '－';
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0, 1, 0, 1);
+            background-color: #fafafa;
+            border-radius: 0 0 8px 8px;
+        }
+
+        .accordion-inner {
+            padding: 22px;
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.8;
+            border: 1px solid #eeeeee;
+            border-top: none;
+        }
+
+        .map-btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 8px 22px;
+            background-color: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            text-decoration: none;
+            border-radius: 30px;
+            font-size: 13px;
+            transition: all 0.3s ease;
+        }
+
+        .map-btn:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* 4. 中英雙語標籤網頁表單 (RSVP) */
+        .rsvp-section {
+            background-color: var(--bg-sand);
+            padding: 100px 20px;
+        }
+
+        .rsvp-container {
+            max-width: 650px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 50px 45px;
+            border-radius: 24px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .form-group {
+            margin-bottom: 28px;
+        }
+
+        /* 中英雙語欄位標籤 */
+        .form-label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-dark);
+            letter-spacing: 1px;
+        }
+
+        .form-label span.en-label {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 12px;
+            color: var(--secondary);
+            margin-left: 6px;
+            font-style: italic;
+            text-transform: uppercase;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid #e2e2e2;
+            border-radius: 8px;
+            font-family: 'Noto Serif TC', serif;
+            font-size: 15px;
+            background-color: #fbfbfb;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            background-color: #ffffff;
+            box-shadow: 0 0 8px rgba(214, 163, 115, 0.15);
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 25px;
+            margin-top: 8px;
+        }
+
+        .radio-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            box-shadow: 0 6px 20px rgba(214, 163, 115, 0.25);
+            font-family: 'Noto Serif TC', serif;
+        }
+
+        .submit-btn:hover {
+            background-color: #c39262;
+        }
+
+        /* 頁尾 */
+        footer {
+            background-color: #2c2c2c;
+            color: rgba(255,255,255,0.5);
+            text-align: center;
+            padding: 35px 20px;
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+
+        /* 動畫效果 */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(25px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 行動裝置隱藏桌上型導覽，確保體驗流暢 */
+        @media (max-width: 768px) {
+            .navbar { padding: 15px 20px; }
+            .nav-links { display: none; } 
+            .hero-names { font-size: 40px; }
+            .hero-names span { font-size: 22px; }
+            .countdown-container { gap: 12px; }
+            .time-card { min-width: 135px; padding: 15px 20px; }
+            .time-num { font-size: 34px; width: 55px; }
+            .v-card { padding: 35px 20px; }
+            .rsvp-container { padding: 35px 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="#" class="navbar-brand">Guanxun & Min</a>
+        <ul class="nav-links">
+            <li><a href="#countdown">倒數時刻 COUNTDOWN</a></li>
+            <li><a href="#details">婚禮詳情 DETAILS</a></li>
+            <li><a href="#rsvp">出席回函 RSVP</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <div class="hero-names">
+                Guanxun & Min
+                <span>李冠勳 ＆ 羅敏</span>
+            </div>
+            <div class="hero-date">2027 . 02 . 27</div>
+            <div class="hero-slogan">「煦色暖陽，寫下執手相伴的永恆序章。」</div>
+        </div>
+    </header>
+
+    <section class="countdown-section" id="countdown">
+        <h2 class="section-title">Save The Date</h2>
+        <p class="section-subtitle">期待與您分享幸福時刻</p>
+        
+        <div class="countdown-container">
+            <div class="time-card">
+                <div class="time-num" id="days">00</div>
+                <div class="time-divider"></div>
+                <div class="time-label">
+                    <span class="zh">天</span>
+                    <span class="en">Days</span>
+                </div>
+            </div>
+            <div class="time-card">
+                <div class="time-num" id="hours">00</div>
+                <div class="time-divider"></div>
+                <div class="time-label">
+                    <span class="zh">時</span>
+                    <span class="en">Hours</span>
+                </div>
+            </div>
+            <div class="time-card">
+                <div class="time-num" id="minutes">00</div>
+                <div class="time-divider"></div>
+                <div class="time-label">
+                    <span class="zh">分</span>
+                    <span class="en">Mins</span>
+                </div>
+            </div>
+            <div class="time-card">
+                <div class="time-num" id="seconds">00</div>
+                <div class="time-divider"></div>
+                <div class="time-label">
+                    <span class="zh">秒</span>
+                    <span class="en">Secs</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="details-section" id="details">
+        <div style="text-align: center; margin-bottom: 50px;">
+            <h2 class="section-title">Wedding Details</h2>
+            <p class="section-subtitle">婚禮時程與地點</p>
+        </div>
+
+        <div class="v-card-container">
+            <div class="v-card">
+                <div class="v-card-header">
+                    <h3>神聖證婚典禮</h3>
+                    <p>The Holy Matrimony</p>
+                </div>
+                <div class="v-card-body">
+                    <h4>14:30 START</h4>
+                    <p class="time-item">14:00 賓客入席與迎賓休息</p>
+                    <p class="location-item"><strong>地點：</strong>竹北聖潔會<br>305新竹縣新埔鎮文山里褒忠路87號</p>
+                    
+                    <div class="accordion-container">
+                        <button class="accordion-header" onclick="toggleAccordion(this)">交通指引 DIRECTION</button>
+                        <div class="accordion-content">
+                            <div class="accordion-inner">
+                                <strong>【自行開車】</strong>國道1號下竹北交流道，朝新埔方向行駛，駛入褒忠路即可抵達。<br>
+                                <strong>【停車資訊】</strong>教會周邊設有專屬及特約停車空間，請遵循現場工作人員引導。<br>
+                                <a href="https://maps.app.goo.gl/246Q72RHfEPwhxhx8?g_st=ic）" target="_blank" class="map-btn">打開 Google 地圖指引</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="v-card">
+                <div class="v-card-header">
+                    <h3>感恩喜事晚宴</h3>
+                    <p>The Wedding Banquet</p>
+                </div>
+                <div class="v-card-body">
+                    <h4>17:30 START</h4>
+                    <p class="time-item">17:00 晚宴入席時間</p>
+                    <p class="location-item"><strong>地點：</strong>和選旅 2樓<br>300新竹市東區光明里大學路16號2F</p>
+                    
+                    <div class="accordion-container">
+                        <button class="accordion-header" onclick="toggleAccordion(this)">交通指引 DIRECTION</button>
+                        <div class="accordion-content">
+                            <div class="accordion-inner">
+                                <strong>【大眾運輸】</strong>搭乘高鐵至新竹六家站，轉乘計程車約15分鐘；或搭乘國道客運至新竹科學園區/大學路口下車，步行即可抵達。<br>
+                                <strong>【自行開車】</strong>國道1號新竹交流道（光復路/科學園區出口）下，往交大、大學路方向行駛即達。<br>
+                                <a href="https://maps.app.goo.gl/HANfaWd4AHvJG1Xg8?g_st=ic）" target="_blank" class="map-btn">打開 Google 地圖指引</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="v-card" style="border: 1px solid rgba(141, 163, 153, 0.25);">
+                <div class="v-card-header" style="border-bottom: none; margin-bottom: 0; padding-bottom: 0;">
+                    <h3>著裝守則</h3>
+                    <p>Wedding Dress Code</p>
+                </div>
+                <div class="v-card-body">
+                    <div class="dress-code-box">
+                        <div class="dress-code-title">✿ 誠摯邀請您的色彩搭配</div>
+                        <div class="dress-code-desc">為了讓大合照與婚禮現場留下最和諧美好的紀念，邀請前來的貴賓可以穿著<strong>『淺藍色 / 淺紫色』</strong>系列的服裝與禮服。期待當天看見盛裝出席的您！</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="rsvp-section" id="rsvp">
+        <div class="rsvp-container">
+            <div style="text-align: center; margin-bottom: 40px;">
+                <h2 class="section-title">RSVP</h2>
+                <p class="section-subtitle">出席回函表單</p>
+            </div>
+
+            <form id="weddingRsvpForm" onsubmit="handleRsvpSubmit(event)">
+                <div class="form-group">
+                    <label class="form-label">真實姓名<span class="en-label">NAME</span></label>
+                    <input type="text" class="form-control" placeholder="請輸入您的完整姓名" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">出席意願<span class="en-label">ATTENDANCE</span></label>
+                    <div class="radio-group">
+                        <label class="radio-label"><input type="radio" name="attendance" value="yes" checked> 滿心歡喜，期待出席</label>
+                        <label class="radio-label"><input type="radio" name="attendance" value="no"> 精神同在，遙寄祝福</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">出席人數<span class="en-label">NUMBER OF GUESTS</span></label>
+                    <select class="form-control">
+                        <option value="1">1人出席</option>
+                        <option value="2">2人出席</option>
+                        <option value="3">3人出席</option>
+                        <option value="4">4人及以上出席</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">飲食習慣<span class="en-label">DIETARY REQUIREMENTS</span></label>
+                    <select class="form-control">
+                        <option value="meat">葷食</option>
+                        <option value="vegetarian">全素</option>
+                        <option value="egg-milk">蛋奶素</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">給新人的溫暖祝福<span class="en-label">BLESSINGS FOR COUPLE</span></label>
+                    <textarea class="form-control" rows="4" placeholder="留下您想對 冠勳 ＆ 羅敏 說的悄悄話..."></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">送出回函 SEND RSVP</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2027 Li Guanxun & Luo Min Wedding. Crafted with Love.</p>
+    </footer>
+
+    <script>
+        // 設定婚禮目標日期：2027年2月27日 14:30
+        const weddingDate = new Date("Feb 27, 2027 14:30:00").getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = weddingDate - now;
+
+            // 若時間已過，全部歸零
+            if (distance < 0) {
+                document.getElementById("days").innerText = "00";
+                document.getElementById("hours").innerText = "00";
+                document.getElementById("minutes").innerText = "00";
+                document.getElementById("seconds").innerText = "00";
+                clearInterval(countdownInterval);
+                return;
+            }
+
+            // 計算天、時、分、秒
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            // 雙位數美化補零
+            document.getElementById("days").innerText = days < 10 ? "0" + days : days;
+            document.getElementById("hours").innerText = hours < 10 ? "0" + hours : hours;
+            document.getElementById("minutes").innerText = minutes < 10 ? "0" + minutes : minutes;
+            document.getElementById("seconds").innerText = seconds < 10 ? "0" + seconds : seconds;
+        }
+
+        // 每秒動態更新
+        const countdownInterval = setInterval(updateCountdown, 1000);
+        updateCountdown(); // 頁面載入時先執行一次
+
+        // 5. 摺疊面板式 (Accordion) 展開/收合控制
+        function toggleAccordion(button) {
+            button.classList.toggle("active");
+            const content = button.nextElementSibling;
+            
+            if (content.style.maxHeight) {
+                content.style.maxHeight = null;
+            } else {
+                // 動態獲取內嵌高度，實現流暢的平滑平移
+                content.style.maxHeight = content.scrollHeight + "px";
+            }
+        }
+
+        // 表單送出模擬提示
+        function handleRsvpSubmit(event) {
+            event.preventDefault();
+            alert("感謝您的回函！我們非常期待與您在暖陽之下共享這個美好的日子。");
+        }
+    </script>
+</body>
+</html>
